@@ -57,10 +57,12 @@ const handleError: ErrorRequestHandler = (error, _req, res, _next) => {
 
 app.use(handleError)
 
+const host = process.env.HOST ?? '0.0.0.0'
+
 async function start() {
   await mkdir(logsDir, { recursive: true })
-  app.listen(port, '127.0.0.1', () => {
-    console.log('Express API listening on port ' + port)
+  app.listen(port, host, () => {
+    console.log(`Express API listening on ${host}:${port}`)
   })
 }
 
