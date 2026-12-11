@@ -50,10 +50,11 @@ const handleError = (error, _req, res, _next) => {
     res.status(500).json({ error: 'Internal server error' });
 };
 app.use(handleError);
+const host = process.env.HOST ?? '0.0.0.0';
 async function start() {
     await (0, promises_1.mkdir)(logsDir, { recursive: true });
-    app.listen(port, '127.0.0.1', () => {
-        console.log('Express API listening on port ' + port);
+    app.listen(port, host, () => {
+        console.log(`Express API listening on ${host}:${port}`);
     });
 }
 start().catch((error) => {
